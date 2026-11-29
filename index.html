@@ -335,6 +335,16 @@ main{max-width:1040px}.bar-in,.subbar{max-width:1040px}
   #page-verify [id$="_3"] .sbody:has(>ul.points):not(:has(.pair))>ul.points{grid-column:2;grid-row:1/span 30;margin-top:0}
 }
 .card{padding:36px 40px}
+/* 전체 화면: 카드 모양을 없애고 한 장이 화면을 가득 채운다 (넓은 화면) */
+html.full,html.full body{background:#fff!important}
+html.full main{max-width:1160px}
+html.full main::before,html.full main::after{display:none!important}
+html.full.snap main>.card{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:28px 24px}
+html.full main>section.card>.head h2{font-size:38px!important}
+html.full main>section.card>.head .where>b,html.full main>section.card>.head .eyebrow{font-size:21px!important}
+html.full main>section.card>.head{margin-bottom:16px}
+html.full.snap main>header.card h1{font-size:50px}html.full.snap main>header.card>.sub{font-size:21px;max-width:none}
+html.full #e_last h2{font-size:42px!important}
 @media(max-width:700px){.card{padding:24px 20px}}
 .stat span,.row .k,.claim b,figcaption small,th,.small,.how,.kv span,summary{font-size:15px}
 .chart text{font-size:13px}
@@ -1158,7 +1168,7 @@ var pfix=document.createElement('div');pfix.style.cssText='position:fixed;visibi
 function applyScale(){
   scaleOn=true;mobile=window.innerWidth<1000;
   var k=mobile?1:Math.min(window.innerWidth/REF_W,window.innerHeight/REF_H);
-  root.classList.toggle('mob',mobile);
+  root.classList.toggle('mob',mobile);root.classList.toggle('full',!mobile);
   document.body.style.zoom=k;
   unit=(p100.offsetHeight/100)||1;vhCss=pfix.offsetHeight/unit;
   root.style.setProperty('--vh',vhCss+'px');root.style.setProperty('--barh',(barEl.offsetHeight/unit)+'px');
@@ -1174,22 +1184,25 @@ function fitDots(){var n=dotnav.children.length;if(!n)return;var bar=barEl.offse
 function fitSlides(only){
   var on=scaleOn,full=vhCss-barEl.offsetHeight/unit-(mobile?14:26),zmin=mobile?0.55:0.7;
   (only||slides).forEach(function(c){c.style.setProperty('--z',1);c.style.marginTop=c.style.marginBottom='';if(!on)return;
-    var cs=getComputedStyle(c),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),target=full*0.95-pad,z=1;
+    var cs=getComputedStyle(c),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),target=full*(mobile?0.95:0.92)-pad,z=1;
     c.style.minHeight='0';
     var h1=c.offsetHeight/unit-pad;
     if(h1>target){                       // 넘치면 줄인다 (줄이면 줄바꿈은 늘지 않는다)
       for(var k=0;k<4;k++){var h=c.offsetHeight/unit-pad;if(h<=0)break;var nz=Math.max(zmin,z*target/h);if(Math.abs(nz-z)<0.01){z=nz;break}z=nz;c.style.setProperty('--z',z.toFixed(3))}
     }else{                               // 모자라면 키우되, 짧은 글이 두 줄로 꺾이면 그 전 크기로 되돌린다
-      var els=shortTexts(c),base=els.map(lineCount),best=1;
       var maxz=c.tagName==='HEADER'?1.1:(c.id==='three'?1:1.3);if(mobile)maxz=Math.min(maxz,1.15);
-      if(c.closest('#page-verify')&&!/_3[a-z]?$/.test(c.id))maxz=Math.min(maxz,1.1);
-      for(var t=1.05;t<=maxz+0.001;t+=0.05){c.style.setProperty('--z',t.toFixed(2));
+      var z0=1;
+      if(!mobile){z0=1.25;maxz=c.tagName==='HEADER'?1.25:1.7;c.style.setProperty('--z',z0);
+        if(c.offsetHeight/unit-pad>target){z0=1;maxz=1.2;c.style.setProperty('--z',1)}}   // 넓은 화면: 예전 카드 폭에서 잡은 줄바꿈을 기준으로 키운다
+      var els=shortTexts(c),base=els.map(lineCount),best=z0;
+      for(var t=z0+0.05;t<=maxz+0.001;t+=0.05){c.style.setProperty('--z',t.toFixed(2));
         if(c.offsetHeight/unit-pad>target)break;
-        var ok=true;for(var q=0;q<els.length;q++){if(lineCount(els[q])>base[q]){ok=false;break}}
+        var ok=z0===1&&!mobile;if(!ok){ok=true;for(var q=0;q<els.length;q++){if(lineCount(els[q])>base[q]){ok=false;break}}}
         if(!ok)break;best=t}
       z=best}
     c.style.setProperty('--z',z.toFixed(3));
     // 카드 높이는 내용만큼만. 남는 공간은 카드 밖 여백으로 돌려 화면 가운데에 놓는다
+    if(!mobile){c.style.minHeight=full+'px';c.style.marginTop=c.style.marginBottom='0px';return}
     c.style.minHeight=Math.round(full*0.42)+'px';
     var hh=c.offsetHeight/unit,mg=Math.max(mobile?7:13,(full-hh)/2);
     c.style.marginTop=mg+'px';c.style.marginBottom=mg+'px'});

@@ -343,6 +343,7 @@ html.full.snap main>.card{background:transparent!important;box-shadow:none!impor
 html.full main>section.card>.head h2{font-size:38px!important}
 html.full main>section.card>.head .where>b,html.full main>section.card>.head .eyebrow{font-size:21px!important}
 html.full main>section.card>.head{margin-bottom:16px}
+html.full main>section.card:not([id^="r_s"])>.head>.where,html.full main>section.card:not([id^="r_s"])>.head>.eyebrow{display:none}   /* 왼쪽 목차와 겹치는 위치 표시는 넓은 화면에서 숨긴다 */
 html.full.snap main>header.card h1{font-size:50px}html.full.snap main>header.card>.sub{font-size:21px;max-width:none}
 html.full #e_last h2{font-size:42px!important}
 @media(max-width:700px){.card{padding:24px 20px}}

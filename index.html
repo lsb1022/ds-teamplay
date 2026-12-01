@@ -335,6 +335,7 @@ main{max-width:1040px}.bar-in,.subbar{max-width:1040px}
   #page-verify [id$="_3"] .sbody:has(>ul.points):not(:has(.pair))>ul.points{grid-column:2;grid-row:1/span 30;margin-top:0}
 }
 .card{padding:36px 40px}
+html.noanim main>.card,html.noanim main>.card *,html.noanim main>.card *::before,html.noanim main>.card *::after{transition:none!important;animation:none!important}
 /* 전체 화면: 카드 모양을 없애고 한 장이 화면을 가득 채운다 (넓은 화면) */
 html.full,html.full body{background:#fff!important}
 html.full main{max-width:1160px}
@@ -1295,7 +1296,7 @@ function setLang(l){rankEl.setAttribute('data-lang',l);[].forEach.call(langsw.ch
   var t=(cur&&getComputedStyle(cur).display!=='none')?cur:document.getElementById(other);
   if(!t&&other){var m=/^(.*?)(?:_b|(\d+))$/.exec(other);if(m){for(var n=(+m[2]||2)-1;n>=1&&!t;n--)t=document.getElementById(m[1]+(n>1?n:''))}}
   if(!t)t=slides[Math.min(ix,slides.length-1)];
-  if(t){var ti=slides.indexOf(t);if(ti>=0){curI=ti;setCur(ti)}navLock=Date.now()+500;setTimeout(syncCur,560);t.scrollIntoView({block:'center',behavior:'instant'})}})});
+  if(t){var ti=slides.indexOf(t);if(ti>=0){curI=ti;setCur(ti)}navLock=Date.now()+500;setTimeout(syncCur,560);root.classList.add('noanim');t.classList.add('in');t.scrollIntoView({block:'center',behavior:'instant'});setTimeout(function(){root.classList.remove('noanim')},400)}})});   // 언어를 바꿀 때는 움직임 없이 바로 보여 준다
 function goSlide(i){setCur(i);curI=i;navLock=Date.now()+900;slides[i].scrollIntoView({block:'center',behavior:'smooth'});setTimeout(syncCur,950)}
 function setPresent(on,fs){if(root.classList.contains('present')!==on){root.classList.toggle('present',on);var c0=slides[curI];applyScale();fitSlides();fitDots();
     if(c0){navLock=Date.now()+500;c0.scrollIntoView({block:'center',behavior:'instant'})}}

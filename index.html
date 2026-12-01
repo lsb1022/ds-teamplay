@@ -1323,6 +1323,7 @@ document.addEventListener('keydown',function(e){
     e.preventDefault();setPresent(!root.classList.contains('present'),true);return}
   if(!pop.hidden){if(e.key==='Escape')popClose();return}
   if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.classList&&e.target.classList.contains('hlp')){e.preventDefault();e.target.click();return}
+  if(e.key==='Tab'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!typing&&!langsw.hidden){var nb=langsw.querySelector('button:not(.on)');if(nb){e.preventDefault();nb.click()}return}   // 실험 결과 탭: Tab 으로 C++ / Python 전환
   if(e.altKey||e.ctrlKey||e.metaKey||!root.classList.contains('snap'))return;
   var t=e.target,tag=t&&t.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(t&&t.isContentEditable))return;
   var k=e.key,d=(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey&&tag!=='BUTTON'&&tag!=='A'&&tag!=='SUMMARY'))?1:((k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey))?-1:0);

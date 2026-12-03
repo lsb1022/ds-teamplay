@@ -342,17 +342,17 @@ main{max-width:1040px}.bar-in,.subbar{max-width:1040px}
 .card{padding:36px 40px}
 .eyebrow{display:none!important}
 .qa[data-help=q_whylang]{white-space:nowrap}
-.lw3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.lw{background:#f7f8fa;border-radius:18px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px}
+.lw3{display:grid;gap:12px}
+.lw{background:#f7f8fa;border-radius:18px;padding:18px 22px;display:grid;grid-template-columns:34px 250px 1fr 270px;align-items:center;gap:18px}
 .lw>em{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff!important;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
-.lw>b{font-size:22px;font-weight:800;line-height:1.35}
-.lw>p{margin:0;font-size:16px;line-height:1.6;font-weight:500;flex:1}
-.lw .ex{background:#fff;border-radius:14px;padding:14px 16px;display:grid;gap:3px}
-.lw .ex span{font-size:13.5px;font-weight:700;color:#6b7684!important}
-.lw .ex strong{font-size:22px;font-weight:800;letter-spacing:-.01em}
-.lw .ex i{font-style:normal;font-size:15px;font-weight:800;color:var(--blue)!important}
-.lw-end{margin:18px 0 0;font-size:18px;font-weight:600}.lw-end b{color:var(--blue)!important;font-weight:800}
-@media(max-width:999px){.lw3{grid-template-columns:1fr;gap:8px}.lw{padding:14px}.lw>b{font-size:17px}.lw>p{font-size:13.5px}.lw .ex strong{font-size:17px}.lw-end{font-size:14px}}
+.lw>b{font-size:21px;font-weight:800;line-height:1.35;word-break:keep-all}
+.lw>p{margin:0;font-size:16.5px;line-height:1.6;font-weight:500;word-break:keep-all}
+.lw .ex{background:#fff;border-radius:14px;padding:12px 16px;display:grid;gap:2px}
+.lw .ex span{font-size:13px;font-weight:700;color:#6b7684!important}
+.lw .ex strong{font-size:21px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.lw .ex i{font-style:normal;font-size:14.5px;font-weight:800;color:var(--blue)!important}
+.lw-end{margin:18px 0 0;font-size:18px;font-weight:600;word-break:keep-all}.lw-end b{color:var(--blue)!important;font-weight:800}
+@media(max-width:999px){.lw{grid-template-columns:28px 1fr;gap:6px 10px;padding:14px}.lw>p,.lw .ex{grid-column:1/-1}.lw>p br{display:none}.lw>b{font-size:17px}.lw>p{font-size:13.5px}.lw .ex strong{font-size:17px}.lw-end{font-size:14px}}
 div.row::after{display:none}
 .qa{border-radius:5px;transition:background-color .15s,box-shadow .15s}
 .qa:hover{cursor:pointer;background-color:rgba(49,130,246,.12);box-shadow:0 0 0 3px rgba(49,130,246,.12)}
@@ -1039,11 +1039,11 @@ table.dm-t td.bar .tr i{display:block;height:100%;width:0;border-radius:0 4px 4p
 </section>
 <section class="card" id="l_why"><div class="head"><div class="where"><b>차이의 이유</b></div><h2>언어 차이는 세 가지 이유로 생겼어요</h2></div>
 <div class="lw3">
-  <div class="lw"><em>1</em><b><span class="qa" data-help="q_89">실행하면서 번역해요</span></b><p>Python 은 별점 1건마다 명령을 번역해요. 원래 빠르던 구조일수록 그 비용이 크게 보여요.</p>
+  <div class="lw"><em>1</em><b><span class="qa" data-help="q_89">실행하면서 번역해요</span></b><p>별점 1건마다 번역해서, <br>원래 빠르던 구조일수록 크게 느려져요.</p>
     <div class="ex"><span>압축 배열 순회</span><strong>0.87 → 77.7ns</strong><i>89배 느려짐</i></div></div>
-  <div class="lw"><em>2</em><b><span class="qa" data-help="q_28">숫자도 객체예요</span></b><p>숫자 하나가 28바이트 객체라서, list 와 튜플로 담은 구조는 크게 불어나요.</p>
+  <div class="lw"><em>2</em><b><span class="qa" data-help="q_28">숫자도 객체예요</span></b><p>숫자 하나가 28바이트 객체라서, <br>list · 튜플로 담은 구조가 불어나요.</p>
     <div class="ex"><span><span class="qa" data-help="q_flat10">정렬 안 한 배열 공간</span></span><strong>13.4 → 132바이트</strong><i>9.9배 커짐</i></div></div>
-  <div class="lw"><em>3</em><b><span class="qa" data-help="q_rank_hash">안쪽이 C 인 도구는 덜 나빠져요</span></b><p>dict 는 안쪽이 C 로 짜여 있어서 읽는 동안 번역 비용이 거의 없어요. array 는 숫자를 객체 없이 담아서 공간이 그대로예요.</p>
+  <div class="lw"><em>3</em><b><span class="qa" data-help="q_rank_hash">C 로 된 도구는 덜 나빠져요</span></b><p>dict 는 번역 비용이 거의 없고, <br>array 는 숫자만 담아서 공간이 그대로예요.</p>
     <div class="ex"><span>해시 순회</span><strong>70.4 → 63.8ns</strong><i>거의 그대로</i></div></div>
 </div>
 <p class="lw-end">그래서 Python 에서는 <b>번역을 몇 번 하는지</b>와 <b>객체를 몇 개 만드는지</b>가 순위를 바꿨어요.</p>

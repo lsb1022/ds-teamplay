@@ -794,7 +794,7 @@ table.nt.cmp tr.top td.ac .tr i{background:var(--blue)}table.nt.cmp tr.top td.ac
 .k5 em{font-style:normal;font-size:15px;font-weight:800}
 .k5 b{font-size:26px;font-weight:800;white-space:nowrap;letter-spacing:-.02em}.k5 span{font-size:14.5px;font-weight:600;line-height:1.45}
 @media(max-width:999px){.k5{grid-template-columns:1fr 1fr}.k5 b{font-size:20px}.ans{flex-wrap:wrap;gap:10px 22px;padding:16px}.ans .who{width:100%;font-size:20px}.ans b{font-size:22px}.ans p{margin:0;width:100%;font-size:14px}}
-#e_last h2{font-size:30px;line-height:1.5}#e_last h2 .bl{color:var(--blue)!important}
+#e_last h2{font-size:30px;line-height:1.5;text-align:center}#e_last .head{text-align:center;width:100%}#e_last .head .where{display:none!important}#e_last{display:flex;flex-direction:column;justify-content:center;align-items:center}#e_last h2 .bl{color:var(--blue)!important}
 @media(max-width:999px){.fx4{flex-direction:column}.fx4>i{display:none}.o3,.pv3{grid-template-columns:1fr}table.nt{font-size:13px}table.nt td,table.nt th{padding:7px 6px}table.nt td:first-child{white-space:normal}}
 
 .dm-bar{display:flex;align-items:center;gap:14px;margin-bottom:14px}
@@ -1062,7 +1062,7 @@ table.dm-t td.bar .tr i{display:block;height:100%;width:0;border-radius:0 4px 4p
 <header class="card"><div class="head"><div class="eyebrow">결론</div><h1>하나의 결론으로 모으면</h1></div><p class="sub">알고리즘, ADT, Big-O, 실험, 원인이 <span class="qa" data-help="q_oneline">어떻게 이어지는지 정리했어요.</span></p></header>
 <section class="card" id="e_chain"><div class="head"><div class="where"><b>결론</b></div><h2>앞의 내용은 이렇게 이어져요</h2></div><div class="sbody"><ol class="hyps lb"><li><a><b>알고리즘</b><span>별점을 <strong>전부 담고, 전부 읽기를 20번</strong> 반복해요</span></a></li><li><a><b>ADT</b><span>여덟 가지는 <strong>같은 약속</strong>을 지켜서, 바꿔도 추천 결과는 같아요</span></a></li><li><a><b>Big-O</b><span>공간과 순회는 거의 모두 O(n) 이라 <strong><span class="qa" data-help="q_expect">차이가 없어야</span></strong> 해요</span></a></li><li><a><b>실험</b><span>실제로는 공간 <strong><span class="qa" data-help="q_13">13배</span></strong>, 순회 <strong>250배</strong> 차이 났어요</span></a></li><li><a><b>원인</b><span><strong>칸이 붙어 있는가, 무엇을 덧붙였는가</strong>에서 차이가 나왔어요</span></a></li><li><a><b>언어</b><span>같은 압축 배열도 Python 으로 만들면 <strong>89배 느려요</strong></span></a></li></ol></div></section>
 <section class="card" id="e_core"><div class="head"><div class="where"><b>결론</b></div><h2>"전부 담고 전부 읽는" 추천 시스템에는<br>C++ 로 만든 압축 배열이 가장 알맞아요</h2></div><div class="sbody"><div class="ans"><div class="who"><span class="lg">C++</span>압축 배열</div><div><em>공간 1등</em><b>5.00바이트</b></div><div><em>순회 1등</em><b>0.87ns</b></div><p><span class="qa" data-help="q_newrating">별점만 빈틈없이 붙여 담아요.</span></p></div></div></section>
-<section class="card" id="e_last"><div class="head"><div class="where"><b>결론</b></div><h2>자료구조는 Big-O 표에서 고르는 것이 아니라<br><span class="bl"><span class="qa" data-help="q_workload">가장 많이 하는 일</span></span>,<br><span class="bl">데이터가 메모리에 놓이는 모양</span>,<br>그리고 <span class="bl"><span class="qa" data-help="q_langchoice">만드는 언어</span></span>를 보고 골라요</h2></div></section>
+<section class="card" id="e_last"><div class="head"><div class="where"><b>결론</b></div><h2>자료구조는 Big-O 만 보고 고를 수 없어요<br><span class="bl"><span class="qa" data-help="q_workload">가장 많이 하는 일</span></span>과<br><span class="bl">데이터가 메모리에 놓이는 모양</span>,<br>그리고 <span class="bl"><span class="qa" data-help="q_langchoice">만드는 언어</span></span>까지 함께 봐야 해요</h2></div></section>
 </main>
 
 <script>

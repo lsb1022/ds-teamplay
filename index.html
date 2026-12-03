@@ -340,6 +340,17 @@ main{max-width:1040px}.bar-in,.subbar{max-width:1040px}
   #page-verify [id$="_3"] .sbody:has(>ul.points):not(:has(.pair))>ul.points{grid-column:2;grid-row:1/span 30;margin-top:0}
 }
 .card{padding:36px 40px}
+.lw3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lw{background:#f7f8fa;border-radius:18px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px}
+.lw>em{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff!important;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.lw>b{font-size:22px;font-weight:800;line-height:1.35}
+.lw>p{margin:0;font-size:16px;line-height:1.6;font-weight:500;flex:1}
+.lw .ex{background:#fff;border-radius:14px;padding:14px 16px;display:grid;gap:3px}
+.lw .ex span{font-size:13.5px;font-weight:700;color:#6b7684!important}
+.lw .ex strong{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.lw .ex i{font-style:normal;font-size:15px;font-weight:800;color:var(--blue)!important}
+.lw-end{margin:18px 0 0;font-size:18px;font-weight:600}.lw-end b{color:var(--blue)!important;font-weight:800}
+@media(max-width:999px){.lw3{grid-template-columns:1fr;gap:8px}.lw{padding:14px}.lw>b{font-size:17px}.lw>p{font-size:13.5px}.lw .ex strong{font-size:17px}.lw-end{font-size:14px}}
 div.row::after{display:none}
 .qa{border-radius:5px;transition:background-color .15s,box-shadow .15s}
 .qa:hover{cursor:pointer;background-color:rgba(49,130,246,.12);box-shadow:0 0 0 3px rgba(49,130,246,.12)}
@@ -1024,6 +1035,17 @@ table.dm-t td.bar .tr i{display:block;height:100%;width:0;border-radius:0 4px 4p
     <div class="row"><div class="tx"><div class="t">+ 직접 구현</div><div class="d"><span class="qa" data-help="q_own_c">C++ 은 직접 만든 해시가</span> 6.0배 빠르고, <span class="qa" data-help="q_own_p">Python 은 원래 있는 dict 가</span> 4.3배 빨라요</div></div></div>
   </div>
 </section>
+<section class="card" id="l_why"><div class="head"><div class="where"><b>차이의 이유</b></div><h2>언어 차이는 세 가지 이유로 생겼어요</h2></div>
+<div class="lw3">
+  <div class="lw"><em>1</em><b><span class="qa" data-help="q_89">실행하면서 번역해요</span></b><p>Python 은 별점 1건마다 명령을 번역해요. 원래 빠르던 구조일수록 그 비용이 크게 보여요.</p>
+    <div class="ex"><span>압축 배열 순회</span><strong>0.87 → 77.7ns</strong><i>89배 느려짐</i></div></div>
+  <div class="lw"><em>2</em><b><span class="qa" data-help="q_28">숫자도 객체예요</span></b><p>숫자 하나가 28바이트 객체라서, list 와 튜플로 담은 구조는 크게 불어나요.</p>
+    <div class="ex"><span><span class="qa" data-help="q_flat10">정렬 안 한 배열 공간</span></span><strong>13.4 → 132바이트</strong><i>9.9배 커짐</i></div></div>
+  <div class="lw"><em>3</em><b><span class="qa" data-help="q_rank_hash">안쪽이 C 인 도구는 덜 나빠져요</span></b><p>dict 는 안쪽이 C 로 짜여 있어서 읽는 동안 번역 비용이 거의 없어요. array 는 숫자를 객체 없이 담아서 공간이 그대로예요.</p>
+    <div class="ex"><span>해시 순회</span><strong>70.4 → 63.8ns</strong><i>거의 그대로</i></div></div>
+</div>
+<p class="lw-end">그래서 Python 에서는 <b>번역을 몇 번 하는지</b>와 <b>객체를 몇 개 만드는지</b>가 순위를 바꿨어요.</p>
+</section>
 <section class="card" id="l_rep">
   <div class="head"><div class="where"><b>측정 조건</b></div><h2>같은 데이터, 같은 일로 비교했어요</h2></div>
   <ul class="points">
@@ -1399,7 +1421,7 @@ var SPY={about:[[/^map$/,'전체 흐름'],[/^data$/,'데이터']],
   ds:[[/^r_fam$/,'다섯 가지 모양'],[/^a_/,'ADT'],[/^r_s\d+b?$/,'자료구조 소개'],[/^b_/,'Big-O']],
   rank:[[/^x_/,'실험 설계'],[/^p?r_table/,'한눈에 보기'],[/^p?r_mem/,'공간 복잡도'],[/^p?r_trav/,'순회'],[/^p?r_cards/,'결과'],[/^p?r_rep$/,'측정 조건']],
   why:[[/^(w|r)_mem/,'공간 복잡도'],[/^(w|r)_trav/,'순회'],[/^w_all$/,'두 가지 원인']],
-  lang:[[/^l_q$/,'질문'],[/^l_1/,'속도'],[/^l_2/,'공간'],[/^l_3/,'순위'],[/^l_sum$/,'결과 종합'],[/^l_rep$/,'측정 조건']],
+  lang:[[/^l_q$/,'질문'],[/^l_1/,'속도'],[/^l_2/,'공간'],[/^l_3/,'순위'],[/^l_sum$/,'결과 종합'],[/^l_why$/,'차이의 이유'],[/^l_rep$/,'측정 조건']],
   demo:[[/^d_race$/,'속도 대결'],[/^d_rec$/,'추천 받아 보기']],
   end:[[/^e_chain$/,'이어지는 순서'],[/^e_core$/,'핵심 정리'],[/^e_last$/,'마지막 문장']]};
 var SUBL={r_fam:'다섯 모양',r_s0:'같은 평점 5건',r_table:'점 표 1',r_table_b:'점 표 2',r_table2:'읽을 세 가지',pr_table:'점 표',pr_table2:'읽을 세 가지'},spySub=[],spyPos=[];
